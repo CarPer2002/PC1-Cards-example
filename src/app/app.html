@@ -1,0 +1,12 @@
+<!-- summary: Root application HTML with toolbar and router outlet. -->
+
+<mat-toolbar role="banner" color="primary" aria-label="Main toolbar">
+  <img src="assets/logo.png" alt="ChuckNorris logo" width="40" height="40" style="margin-right:8px;">
+  <span class="app-title">ChuckNorris</span>
+</mat-toolbar>
+
+<main role="main" class="app-main" aria-live="polite">
+  <router-outlet></router-outlet>
+</main>
+
+<app-footer></app-footer>

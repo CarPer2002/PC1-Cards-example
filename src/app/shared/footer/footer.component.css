@@ -1,0 +1,13 @@
+.app-footer {
+  padding: 16px;
+  text-align: center;
+  background: #fafafa;
+  border-top: 1px solid #e0e0e0;
+}
+.app-footer .line1 {
+  font-weight: 500;
+}
+.app-footer .line2 {
+  font-size: 0.9rem;
+  color: #666;
+}

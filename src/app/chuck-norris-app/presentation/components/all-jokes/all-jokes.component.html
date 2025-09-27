@@ -1,0 +1,30 @@
+<!-- summary: Template for AllJokesComponent. Uses Material grid-list and cards. -->
+<section aria-labelledby="all-jokes-title" class="all-jokes-container">
+  <h2 id="all-jokes-title">{{ title }}</h2>
+
+  <div *ngIf="loading" role="status" aria-live="polite">Loading jokes...</div>
+  <div *ngIf="error" role="alert">{{ error }}</div>
+
+  <mat-grid-list cols="4" rowHeight="1:1" gutterSize="16px" aria-label="Jokes grid" *ngIf="!loading && jokes.length">
+    <mat-grid-tile *ngFor="let joke of jokes" [colspan]="1" [rowspan]="1">
+      <mat-card role="article" aria-label="Joke card">
+        <mat-card-header>
+          <div mat-card-avatar class="site-logo-avatar" aria-hidden="true">
+            <img src="assets/favicon.ico" alt="ChuckNorris logo" width="40" height="40"/>
+          </div>
+          <mat-card-title>Id: {{ joke.id }}</mat-card-title>
+          <mat-card-subtitle>Category: {{ (joke.categories?.[0] || 'uncategorized') }}</mat-card-subtitle>
+        </mat-card-header>
+        <img mat-card-image [src]="joke.icon_url" alt="Joke icon" *ngIf="joke.icon_url" />
+        <mat-card-content>
+          <p>{{ joke.value }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-button (click)="0">Details</button>
+        </mat-card-actions>
+      </mat-card>
+    </mat-grid-tile>
+  </mat-grid-list>
+
+  <div *ngIf="!loading && jokes.length === 0">No jokes found.</div>
+</section>
